@@ -18,6 +18,18 @@ export const experience: ExperienceItem[] = [
     ],
     tags: ["MERN", "Razorpay", "Auth", "Admin Panel"],
     ongoing: true,
+    demoLinks: [
+      {
+        label: "Customer Storefront",
+        url: "https://shop-frontend-ns7z.onrender.com",
+        description: "Browse products, search catalog, manage cart, and place COD orders",
+      },
+      {
+        label: "Admin Dashboard",
+        url: "https://shop-admin-har7.onrender.com",
+        description: "Manage products, orders, inventory, analytics, and customer feedback",
+      },
+    ],
   },
   {
     id: "robotics-engineer",

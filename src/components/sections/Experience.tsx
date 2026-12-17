@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Laptop, Code2, Cpu } from "lucide-react";
+import { Laptop, Code2, Cpu, ExternalLink } from "lucide-react";
 import { experience } from "@/data/experience";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -62,15 +62,35 @@ export function Experience() {
                   ))}
                 </ul>
 
-                <div className="mt-auto flex flex-wrap gap-2">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center px-2.5 py-1 rounded-md border border-line/60 text-sm text-muted-text"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="mt-auto space-y-4">
+                  {exp.demoLinks && exp.demoLinks.length > 0 && (
+                    <div className="flex flex-wrap gap-2.5 pt-2">
+                      {exp.demoLinks.map((demo) => (
+                        <a
+                          key={demo.url}
+                          href={demo.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={demo.description}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary/40 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors"
+                        >
+                          {demo.label}
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap gap-2">
+                    {exp.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center px-2.5 py-1 rounded-md border border-line/60 text-sm text-muted-text"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             );

@@ -80,6 +80,36 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     note: "Evaluation: gradient-boosted ranker compared against a rule-based eligibility baseline across the 16-scheme Karnataka registry.",
   },
+  "ecommerce-shop-platform": {
+    objectives: [
+      "Provide customers with a responsive storefront to browse products, search the catalog, manage a cart, and place COD orders.",
+      "Give administrators a dedicated dashboard to manage products, orders, inventory, analytics, and customer feedback.",
+      "Separate storefront and admin workflows cleanly while sharing a unified backend and database.",
+    ],
+    architecture: [
+      "Customer Storefront: React frontend for catalog browsing, search, cart state, and COD checkout.",
+      "Admin Dashboard: dedicated React interface for inventory, order fulfillment, analytics, and feedback moderation.",
+      "Backend API: Node.js and Express REST services handling auth, products, orders, and reporting.",
+      "Database: MongoDB storing catalog items, user accounts, orders, and feedback.",
+    ],
+    hardware: ["Cloud web hosting for storefront, admin dashboard, and API services"],
+    software: ["MongoDB", "Express", "React", "Node.js", "Razorpay"],
+    dataset: ["Product catalog and inventory records", "Customer cart and order histories", "Sales analytics and feedback entries"],
+    challenges: [
+      "Keeping inventory counts consistent across concurrent cart checkouts and admin edits.",
+      "Designing clear workflows for both customers and store administrators.",
+      "Handling cold starts and responsive feedback on free-tier cloud hosting.",
+    ],
+    roadmap: [
+      "Expand analytics charts and low-stock alerting in the admin dashboard.",
+      "Add order status notifications for customers.",
+    ],
+    future: [
+      "Role-based multi-admin permissions.",
+      "Automated invoice generation for completed orders.",
+    ],
+    note: "Live demos available for both the Customer Storefront and Admin Dashboard.",
+  },
   "fingerprint-blood-group-cnn": {
     objectives: [
       "Explore whether fingerprint ridge patterns correlate with blood group labels.",
@@ -90,11 +120,11 @@ export const projectDetails: Record<string, ProjectDetail> = {
       "Input layer: fingerprint images resized and normalized.",
       "Preprocessing: contrast enhancement, noise reduction, segmentation.",
       "Augmentation: rotation, scaling, flipping to expand the dataset.",
-      "Model: CNN classifier with four output classes (blood-group labels).",
-      "Interface: Flask web app for uploading and classifying images.",
+      "Model: PyTorch CNN classifier with four output classes (blood-group labels).",
+      "Interface: Flask web app (/predict_blood_group) for uploading and classifying images.",
     ],
     hardware: ["CPU/GPU workstation for training; any device for Flask inference"],
-    software: ["Python", "TensorFlow", "OpenCV", "Flask"],
+    software: ["Python", "PyTorch", "OpenCV", "Flask"],
     dataset: ["Custom fingerprint image dataset (academic/research use)", "Blood-group label annotations per sample"],
     challenges: [
       "Limited dataset size for a medical-related classification task.",
@@ -114,23 +144,22 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   "online-voting-system": {
     objectives: [
-      "Enable secure OTP-based voter authentication for small-scale elections.",
+      "Enable verified voter authentication for student council and campus elections.",
       "Provide a simple vote-casting workflow with one-vote-per-voter enforcement.",
       "Give administrators a dashboard to manage elections and track results.",
     ],
     architecture: [
       "Frontend: HTML/CSS/JavaScript client interface.",
-      "Backend: PHP server handling authentication, voting and admin logic.",
-      "Database: MySQL storing voters, candidates, votes and election metadata.",
-      "Auth layer: OTP-based verification via phone/email.",
+      "Backend: Framework-free PHP 8.2 on Apache handling authentication, voting, and admin logic.",
+      "Database: MariaDB storing voters, candidates, votes, and election metadata.",
     ],
-    hardware: ["Web server (Apache/Nginx) with PHP and MySQL"],
-    software: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    hardware: ["Apache web server running PHP 8.2 and MariaDB"],
+    software: ["PHP 8.2", "Apache", "MariaDB", "HTML", "CSS", "JavaScript"],
     dataset: ["Voter registration records", "Candidate and election metadata", "Cast votes with audit trail"],
     challenges: [
       "Preventing double voting and session tampering.",
-      "Securing OTP delivery and verification.",
-      "Maintaining vote secrecy while ensuring auditability.",
+      "Securing voter verification and session handling without a framework.",
+      "Maintaining vote secrecy while ensuring transparent result tallies.",
     ],
     roadmap: [
       "Add end-to-end verifiability for cast votes.",
@@ -138,9 +167,9 @@ export const projectDetails: Record<string, ProjectDetail> = {
       "Harden authentication and session security.",
     ],
     future: [
-      "Blockchain-backed audit trail (exploratory).",
+      "Audit log export for election observers.",
       "Mobile-friendly responsive interface.",
     ],
-    note: "A prototype voting platform for educational/demonstration purposes — not a production election system.",
+    note: "A prototype voting platform designed for student council / campus election demonstrations — not a production election system.",
   },
 };

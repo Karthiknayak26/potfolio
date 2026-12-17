@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, GitBranch } from "lucide-react";
+import { ArrowUpRight, ExternalLink, GitBranch } from "lucide-react";
+import { getProjectDemos } from "@/lib/utils";
 import type { Project } from "@/types";
 
 interface ProjectCardProps {
@@ -11,6 +12,8 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const demos = getProjectDemos(project);
+
   return (
     <motion.div
       whileHover={{ y: -4 }}
@@ -62,7 +65,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         ))}
       </ul>
 
-      <div className="mt-auto pt-4 border-t border-line/30 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-auto pt-4 border-t border-line/30 flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">
           {project.tech.slice(0, 5).map((tech) => (
             <span
@@ -73,12 +76,34 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </span>
           ))}
         </div>
-        <Link
-          href={`/projects/${project.slug}`}
-          className="text-sm font-medium text-primary hover:underline shrink-0"
-        >
-          Read case study →
-        </Link>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {demos.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {demos.map((demo) => (
+                <a
+                  key={demo.url}
+                  href={demo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary/40 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors"
+                >
+                  {demo.label}
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <span />
+          )}
+
+          <Link
+            href={`/projects/${project.slug}`}
+            className="text-sm font-medium text-primary hover:underline shrink-0"
+          >
+            Read case study →
+          </Link>
+        </div>
       </div>
     </motion.div>
   );

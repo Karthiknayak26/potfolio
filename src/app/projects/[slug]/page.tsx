@@ -4,6 +4,7 @@ import Link from "next/link";
 import { projects } from "@/data/projects";
 import { projectDetails } from "@/data/project-details";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { getProjectDemos } from "@/lib/utils";
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
@@ -34,6 +35,7 @@ export default async function ProjectDetailPage({
   const project = projects.find((p) => p.slug === slug);
   const detail = projectDetails[slug];
   if (!project) notFound();
+  const demos = getProjectDemos(project);
 
   return (
     <div className="mx-auto max-w-4xl px-6 md:px-10 py-12 md:py-16">
@@ -76,27 +78,35 @@ export default async function ProjectDetailPage({
             ))}
           </div>
 
-          {(project.github || project.live) && (
-            <div className="flex flex-wrap gap-4 pt-2">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-primary/40 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors"
-                >
-                  View Source on GitHub ↗
-                </a>
-              )}
-              {project.live && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-line text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors"
-                >
-                  Live Demo ↗
-                </a>
+          {(project.github || demos.length > 0) && (
+            <div className="space-y-3 pt-2">
+              <div className="flex flex-wrap gap-3">
+                {demos.map((demo) => (
+                  <a
+                    key={demo.url}
+                    href={demo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-primary/40 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors"
+                  >
+                    {demo.label} ↗
+                  </a>
+                ))}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-line text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors"
+                  >
+                    View Source on GitHub ↗
+                  </a>
+                )}
+              </div>
+              {project.demoNote && (
+                <p className="text-sm text-muted-text leading-[1.6]">
+                  {project.demoNote}
+                </p>
               )}
             </div>
           )}

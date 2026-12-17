@@ -29,6 +29,12 @@ export type EducationItem = {
   highlights: string[];
 };
 
+export type DemoLink = {
+  label: string;
+  url: string;
+  description?: string;
+};
+
 export type ExperienceItem = {
   id: string;
   role: string;
@@ -40,6 +46,7 @@ export type ExperienceItem = {
   details: string[];
   tags: string[];
   ongoing: boolean;
+  demoLinks?: DemoLink[];
 };
 
 export type Project = {
@@ -56,6 +63,8 @@ export type Project = {
   highlights: string[];
   github?: string;
   live?: string;
+  demoLinks?: DemoLink[];
+  demoNote?: string;
   featured: boolean;
 };
 

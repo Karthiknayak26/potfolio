@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects",
     "/projects/autonomous-arecanut-harvesting-robot",
     "/projects/government-scheme-recommender",
+    "/projects/ecommerce-shop-platform",
     "/projects/fingerprint-blood-group-cnn",
     "/projects/online-voting-system",
     "/contact",
