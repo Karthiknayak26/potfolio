@@ -50,7 +50,7 @@ export type Project = {
   description: string;
   problemStatement: string;
   longDescription: string;
-  image: string;
+  image?: string;
   imageAlt: string;
   tech: string[];
   highlights: string[];
@@ -63,33 +63,19 @@ export type SkillCategory = {
   id: string;
   label: string;
   icon: string;
-  color: string;
   items: string[];
 };
 
 export type Achievement = {
   id: string;
   title: string;
+  event: string;
   subtitle: string;
   icon: string;
-  color: string;
 };
 
 export type Activity = {
   id: string;
   label: string;
   detail: string;
-};
-
-export type Certification = {
-  id: string;
-  name: string;
-  provider: string;
-};
-
-export type JourneyItem = {
-  id: string;
-  title: string;
-  description: string;
-  period: string;
 };

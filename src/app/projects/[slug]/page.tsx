@@ -5,80 +5,102 @@ import { projects } from "@/data/projects";
 import { projectDetails } from "@/data/project-details";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const project = projects.find((p) => p.slug === params.slug);
+export async function generateStaticParams() {
+  return projects.map((project) => ({
+    slug: project.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
   if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.title}`,
+    title: project.title,
     description: project.description,
   };
 }
 
-export default function ProjectDetailPage({ params }: { params: { slug: string } }) {
-  const project = projects.find((p) => p.slug === params.slug);
-  const detail = projectDetails[params.slug];
+export default async function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  const detail = projectDetails[slug];
   if (!project) notFound();
 
   return (
-    <div className="min-h-[100svh] flex flex-col px-6 md:px-10 py-20 md:py-28">
-      <nav className="mb-10">
-        <Link href="/projects" className="text-[10px] uppercase tracking-widest text-muted-text font-mono hover:text-primary transition-colors">
+    <div className="mx-auto max-w-4xl px-6 md:px-10 py-12 md:py-16">
+      <nav className="mb-8">
+        <Link
+          href="/projects"
+          className="text-sm font-medium text-muted-text hover:text-primary transition-colors"
+        >
           ← Back to projects
         </Link>
       </nav>
 
-      <article className="max-w-4xl mx-auto">
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 mb-16">
-          <div className="lg:w-2/5">
-            <div className="aspect-video rounded-2xl border border-line/50 bg-deep-bg/40 overflow-hidden relative">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-primary/30 bg-primary/5 text-primary text-sm font-mono font-bold shadow-[0_0_20px_rgba(0,255,127,0.15)]">
-                  <span className="text-xs">↗</span>
-                </div>
-              </div>
-            </div>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-line/60 text-[10px] font-mono text-muted-text hover:border-primary/50 hover:text-primary transition-colors"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="lg:w-3/5 flex flex-col justify-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-primary/40 bg-primary/5 text-primary text-[10px] font-mono font-bold uppercase tracking-widest mb-4">
+      <article>
+        <header className="mb-12 pb-10 border-b border-line/40">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="text-xs uppercase tracking-wider text-primary font-semibold">
               {project.category}
             </span>
-            <h1 className="text-4xl md:text-6xl font-display font-bold tracking-tight text-foreground mb-6 leading-tight">
-              {project.title}
-            </h1>
-            <p className="text-lg md:text-xl text-muted-text leading-relaxed mb-8">
-              {project.description}
-            </p>
-            <p className="text-sm text-muted-text font-mono mb-1">
-              <span className="text-primary font-bold uppercase tracking-widest">Status:</span>{" "}
+            <span className="text-sm text-muted-text border border-line/60 rounded-full px-3 py-0.5">
               {project.status}
-            </p>
-            <div className="mt-auto flex flex-wrap gap-3 md:gap-5">
+            </span>
+          </div>
+
+          <h1 className="text-[36px] md:text-[52px] font-display font-bold tracking-tight text-foreground mb-5 leading-[1.1]">
+            {project.title}
+          </h1>
+
+          <p className="text-base md:text-[17px] text-muted-text leading-[1.6] mb-6 max-w-3xl">
+            {project.longDescription}
+          </p>
+
+          <div className="flex flex-wrap gap-2 mb-6">
+            {project.tech.map((t) => (
+              <span
+                key={t}
+                className="inline-flex items-center px-3 py-1 rounded-md border border-line/60 text-sm text-muted-text"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+
+          {(project.github || project.live) && (
+            <div className="flex flex-wrap gap-4 pt-2">
               {project.github && (
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs font-mono text-muted-text hover:text-primary transition-colors">
-                  <span className="h-4 w-4 flex shrink-0">⌘</span> GitHub
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-primary/40 bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors"
+                >
+                  View Source on GitHub ↗
                 </a>
               )}
               {project.live && (
-                <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs font-mono text-muted-text hover:text-primary transition-colors">
-                  <span className="h-4 w-4 flex shrink-0">↗</span> Live Demo
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-line text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors"
+                >
+                  Live Demo ↗
                 </a>
               )}
-              {!project.github && !project.live && (
-                <span className="text-xs font-mono text-muted-text">Repository link not yet published</span>
-              )}
             </div>
-          </div>
-        </div>
+          )}
+        </header>
 
         <SectionHeading
           title="Problem Statement"
@@ -87,105 +109,131 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
 
         {detail && (
           <>
-            <SectionHeading title="Engineering Objectives" />
-            <ul className="space-y-3 text-sm text-muted-text leading-relaxed mb-12">
-              {detail.objectives.map((o, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <span className="mt-[2px] h-3 w-3 rounded-full bg-primary shrink-0" />
-                  {o}
-                </li>
-              ))}
-            </ul>
+            <section className="mb-12">
+              <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
+                Engineering Objectives
+              </h2>
+              <ul className="space-y-3 text-base text-muted-text leading-[1.6]">
+                {detail.objectives.map((o) => (
+                  <li key={o} className="flex items-start gap-3">
+                    <span className="mt-2.5 h-2 w-2 rounded-full bg-primary shrink-0" />
+                    <span>{o}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
             <div className="grid md:grid-cols-2 gap-8 mb-12">
-              <div>
-                <SectionHeading title="System Architecture" />
-                <ul className="space-y-3 text-sm text-muted-text leading-relaxed">
-                  {detail.architecture.map((a, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="mt-[2px] h-3 w-3 rounded-full bg-secondary shrink-0" />
-                      {a}
+              <section className="rounded-2xl border border-line/50 bg-panel/60 p-6">
+                <h2 className="text-2xl font-display font-bold text-foreground mb-4">
+                  System Architecture
+                </h2>
+                <ul className="space-y-3 text-base text-muted-text leading-[1.6]">
+                  {detail.architecture.map((a) => (
+                    <li key={a} className="flex items-start gap-3">
+                      <span className="mt-2.5 h-2 w-2 rounded-full bg-primary shrink-0" />
+                      <span>{a}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-              <div>
-                <SectionHeading title="Hardware & Software" />
-                <div className="space-y-6">
+              </section>
+
+              <section className="rounded-2xl border border-line/50 bg-panel/60 p-6">
+                <h2 className="text-2xl font-display font-bold text-foreground mb-4">
+                  Hardware & Software
+                </h2>
+                <div className="space-y-5">
                   <div>
-                    <h4 className="text-xs uppercase tracking-widest text-primary font-mono font-bold mb-3">Hardware</h4>
-                    <ul className="space-y-2 text-sm text-muted-text">
-                      {detail.hardware.map((h, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="mt-[2px] h-2 w-2 rounded-full bg-muted-text/40 shrink-0" />
-                          {h}
+                    <h3 className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">
+                      Hardware
+                    </h3>
+                    <ul className="space-y-2 text-base text-muted-text leading-[1.6]">
+                      {detail.hardware.map((h) => (
+                        <li key={h} className="flex items-start gap-2.5">
+                          <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-muted-text shrink-0" />
+                          <span>{h}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="text-xs uppercase tracking-widest text-primary font-mono font-bold mb-3">Software</h4>
-                    <ul className="space-y-2 text-sm text-muted-text">
-                      {detail.software.map((s, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="mt-[2px] h-2 w-2 rounded-full bg-muted-text/40 shrink-0" />
-                          {s}
+                    <h3 className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">
+                      Software
+                    </h3>
+                    <ul className="space-y-2 text-base text-muted-text leading-[1.6]">
+                      {detail.software.map((s) => (
+                        <li key={s} className="flex items-start gap-2.5">
+                          <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-muted-text shrink-0" />
+                          <span>{s}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 </div>
-              </div>
+              </section>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8 mb-12">
-              <div>
-                <SectionHeading title="Dataset & Workflow" />
-                <ul className="space-y-3 text-sm text-muted-text leading-relaxed">
-                  {detail.dataset.map((d, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="mt-[2px] h-3 w-3 rounded-full bg-accent shrink-0" />
-                      {d}
+              <section className="rounded-2xl border border-line/50 bg-panel/60 p-6">
+                <h2 className="text-2xl font-display font-bold text-foreground mb-4">
+                  Dataset & Workflow
+                </h2>
+                <ul className="space-y-3 text-base text-muted-text leading-[1.6]">
+                  {detail.dataset.map((d) => (
+                    <li key={d} className="flex items-start gap-3">
+                      <span className="mt-2.5 h-2 w-2 rounded-full bg-primary shrink-0" />
+                      <span>{d}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-              <div>
-                <SectionHeading title="Design Challenges" />
-                <ul className="space-y-3 text-sm text-muted-text leading-relaxed">
-                  {detail.challenges.map((c, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="mt-[2px] h-3 w-3 rounded-full bg-secondary shrink-0" />
-                      {c}
+              </section>
+
+              <section className="rounded-2xl border border-line/50 bg-panel/60 p-6">
+                <h2 className="text-2xl font-display font-bold text-foreground mb-4">
+                  Design Challenges
+                </h2>
+                <ul className="space-y-3 text-base text-muted-text leading-[1.6]">
+                  {detail.challenges.map((c) => (
+                    <li key={c} className="flex items-start gap-3">
+                      <span className="mt-2.5 h-2 w-2 rounded-full bg-primary shrink-0" />
+                      <span>{c}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </section>
             </div>
 
-            <SectionHeading title="Development Roadmap" />
-            <ul className="space-y-3 text-sm text-muted-text leading-relaxed mb-12">
-              {detail.roadmap.map((r, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <span className="mt-[2px] h-3 w-3 rounded-full bg-primary shrink-0" />
-                  {r}
-                </li>
-              ))}
-            </ul>
+            <section className="mb-12">
+              <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
+                Development Roadmap
+              </h2>
+              <ul className="space-y-3 text-base text-muted-text leading-[1.6]">
+                {detail.roadmap.map((r) => (
+                  <li key={r} className="flex items-start gap-3">
+                    <span className="mt-2.5 h-2 w-2 rounded-full bg-primary shrink-0" />
+                    <span>{r}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-            <SectionHeading title="Future Improvements" />
-            <ul className="space-y-3 text-sm text-muted-text leading-relaxed mb-16">
-              {detail.future.map((f, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <span className="mt-[2px] h-3 w-3 rounded-full bg-accent shrink-0" />
-                  {f}
-                </li>
-              ))}
-            </ul>
+            <section className="mb-12">
+              <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
+                Future Improvements
+              </h2>
+              <ul className="space-y-3 text-base text-muted-text leading-[1.6]">
+                {detail.future.map((f) => (
+                  <li key={f} className="flex items-start gap-3">
+                    <span className="mt-2.5 h-2 w-2 rounded-full bg-primary shrink-0" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
             {detail.note && (
-              <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 md:p-8 mb-16">
-                <p className="text-sm md:text-base text-primary font-mono leading-relaxed">
+              <div className="rounded-2xl border border-primary/25 bg-primary/5 p-6 mb-12">
+                <p className="text-base text-foreground leading-[1.6]">
                   {detail.note}
                 </p>
               </div>
@@ -193,8 +241,11 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
           </>
         )}
 
-        <div className="flex items-center justify-between border-t border-line/40 pt-10">
-          <Link href="/projects" className="text-[10px] uppercase tracking-widest text-muted-text font-mono hover:text-primary transition-colors">
+        <div className="flex items-center justify-between border-t border-line/40 pt-8">
+          <Link
+            href="/projects"
+            className="text-sm font-medium text-muted-text hover:text-primary transition-colors"
+          >
             ← Back to projects
           </Link>
         </div>

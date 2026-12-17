@@ -10,8 +10,8 @@ export const education: EducationItem[] = [
     period: "2026 – 2028",
     status: "pursuing",
     highlights: [
-      "Machine learning, deep learning and applied AI research",
-      "Mathematical foundations for intelligent systems",
+      "Applied AI research in recommendation systems, computer vision, and agricultural robotics",
+      "Mathematical foundations for machine learning and deep learning systems",
     ],
   },
   {
@@ -20,12 +20,12 @@ export const education: EducationItem[] = [
     field: "Computer Science and Engineering",
     institution: "Shri Madhwa Vadiraja Institute of Technology and Management",
     location: "Bantakal, Karnataka, India",
-    period: "Completed 2026",
+    period: "2022 – 2026",
     status: "completed",
     cgpa: "8.82 / 10",
     highlights: [
-      "Graduated with a cumulative GPA of 8.82/10",
-      "Foundation in software engineering and computer systems",
+      "Graduated with a cumulative GPA of 8.82 / 10",
+      "Core foundations in algorithms, databases, and full-stack software engineering",
     ],
   },
 ];

@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next";
-
-const baseUrl = "https://karthikverse.dev";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -15,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ] as const;
 
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${SITE_URL}${route}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: route === "" ? 1 : 0.7,

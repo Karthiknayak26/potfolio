@@ -1,27 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
+import { Navbar } from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { SITE_URL } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://karthikverse.dev"),
+  metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | KARTHIKVERSE",
     default: "Karthik Nayak — AI/ML Engineer & Robotics Innovator",
@@ -44,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://karthikverse.dev",
+    url: SITE_URL,
     title: "KARTHIKVERSE — Engineering Intelligence. Building What's Next.",
     description:
       "I build intelligent systems and practical software that solve real-world problems. AI/ML, computer vision, full-stack engineering and agricultural robotics.",
@@ -81,9 +78,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col selection:bg-primary/30 selection:text-[#020b06]">
+        <Navbar />
+        <main className="flex-1 pt-16 md:pt-20 relative overflow-x-hidden">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -5,7 +5,7 @@ export const profile = {
     "I build intelligent systems and practical software that solve real-world problems. My interests span artificial intelligence, computer vision, full-stack engineering and autonomous robotics.",
   roles: ["AI/ML Engineer", "Full-Stack Developer", "Robotics Innovator"],
   location: "Manipal, Karnataka, India",
-  email: "karthiknayak26@gmail.com",
+  email: "karthiknayakgj26@gmail.com",
   github: "https://github.com/Karthiknayak26",
   linkedin: "https://www.linkedin.com/in/karthik-nayak-b90105306/",
   educationStatus:
@@ -28,7 +28,7 @@ export const socials = [
   },
   {
     label: "Email",
-    url: "mailto:karthiknayak26@gmail.com",
+    url: "mailto:karthiknayakgj26@gmail.com",
     icon: "mail",
   },
 ] as const;

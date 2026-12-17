@@ -78,7 +78,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       "Integration with e-governance portals.",
       "Continuous retraining as scheme rules change.",
     ],
-    note: "Evaluation: gradient-boosted ranker NDCG@3 = 0.899 vs rule-based baseline 0.780.",
+    note: "Evaluation: gradient-boosted ranker compared against a rule-based eligibility baseline across the 16-scheme Karnataka registry.",
   },
   "fingerprint-blood-group-cnn": {
     objectives: [

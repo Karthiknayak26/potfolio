@@ -1,61 +1,43 @@
-import type { Achievement, Activity, Certification } from "@/types";
+import type { Achievement, Activity } from "@/types";
 
 export const achievements: Achievement[] = [
   {
     id: "comedkares",
     title: "First Runner-up",
-    subtitle: "Social Innovation Through Field Visit · Comedkares, Mangalore",
+    event: "Comedkares · Mangalore",
+    subtitle: "Social Innovation Through Field Visit — recognized for practical problem-solving grounded in field research.",
     icon: "trophy",
-    color: "text-primary",
   },
   {
     id: "greenmind",
     title: "First Runner-up",
-    subtitle: "Pioneering Sustainable AI Innovation · GreenMind Hackathon, Bangalore",
+    event: "GreenMind Hackathon · Bangalore",
+    subtitle: "Pioneering Sustainable AI Innovation — built and pitched an AI-driven sustainability solution.",
     icon: "trophy",
-    color: "text-secondary",
   },
   {
     id: "ieee",
     title: "IEEE Member",
-    subtitle: "Technical events and student-led sessions · SMVITM · 2022",
+    event: "SMVITM · 2022",
+    subtitle: "Active participation in technical events, engineering workshops, and student-led sessions.",
     icon: "globe",
-    color: "text-accent",
   },
 ];
 
 export const activities: Activity[] = [
   {
-    id: "ieee-member",
-    label: "IEEE Member",
-    detail: "2022 · SMVITM",
+    id: "hackathons",
+    label: "Hackathons & Innovation Competitions",
+    detail: "Two First Runner-up finishes across regional and national-level engineering hackathons.",
   },
   {
     id: "tech-talks",
-    label: "Technical talks & student-led sessions",
-    detail: "Participated in internal and national-level events",
+    label: "Technical Talks & Student-Led Sessions",
+    detail: "Participated in and contributed to internal and inter-collegiate engineering events.",
   },
   {
-    id: "hackathons",
-    label: "Hackathons & innovation competitions",
-    detail: "Internal and national-level participation",
-  },
-];
-
-export const certifications: Certification[] = [
-  {
-    id: "html-css",
-    name: "HTML5 & CSS3 Web Development",
-    provider: "Code with Mosh",
-  },
-  {
-    id: "cybersecurity",
-    name: "Introduction to Cybersecurity",
-    provider: "Cisco",
-  },
-  {
-    id: "python-everybody",
-    name: "Programming for Everybody",
-    provider: "University of Michigan",
+    id: "ieee-member",
+    label: "IEEE Student Member",
+    detail: "2022 · SMVITM chapter technical programming and peer collaboration.",
   },
 ];
